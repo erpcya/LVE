@@ -30,7 +30,10 @@ on:
 
 jobs:
   candidate:
-    if: github.event.label.name == 'erp-ai:candidate'
+    # This job runs Gradle from the PR branch with package credentials.
+    if: >-
+      github.event.label.name == 'erp-ai:candidate' &&
+      github.event.pull_request.head.repo.id == github.event.repository.id
     runs-on: ubuntu-latest
     permissions:
       # `write` because of the merge below. It was `read`, which was enough while a
@@ -91,6 +94,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.tree.outputs.sha }}
+          persist-credentials: false
 
       - name: Take the label off, so it can be applied again
         env:
