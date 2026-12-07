@@ -168,21 +168,10 @@ jobs:
           # release number at the moment a candidate is cut.
           GITHUB_DEPLOY_USER: ${{ github.actor }}
           GITHUB_DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-          # The same two credentials again, as Gradle project properties, because the
-          # repositories do not agree on how their publishing block reads them. Most
-          # read the environment; `withholding-engine` reads
-          # `findProperty("deployUsername")` and takes its repository URL the same
-          # way, deliberately — its build script refuses to default the URL, so that
-          # a job publishing to Sonatype cannot publish to GitHub Packages by
-          # accident. Handed only the environment, that build found no username, no
-          # password and no URL, and the candidate failed at the publish step.
-          #
-          # So the job says where it publishes, which is what that build script asks
-          # for. `ORG_GRADLE_PROJECT_x` is how Gradle reads `x` as a project
-          # property. Repositories reading the environment are unaffected: they never
-          # look these up.
+          # LVE reads the withholding-engine dependency with the credentials above.
+          # Publish to this repository using the job token with packages: write.
           ORG_GRADLE_PROJECT_deployUsername: ${{ github.actor }}
-          ORG_GRADLE_PROJECT_deployPassword: ${{ secrets.DEPLOY_TOKEN }}
+          ORG_GRADLE_PROJECT_deployPassword: ${{ github.token }}
           ORG_GRADLE_PROJECT_deployPublishUrl: https://maven.pkg.github.com/${{ github.repository }}
           SHA: ${{ steps.tree.outputs.sha }}
           NUMBER: ${{ github.event.pull_request.number }}
