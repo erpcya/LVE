@@ -108,6 +108,10 @@ public class ProvincialNomina extends LVEPaymentExportList {
 			return;
 		}
 		name = rightPadding(name, 35, " ", true);
+		String lastNames = processValue(businessPartner.getName2());
+		if (!Util.isEmpty(lastNames)) {
+			name = rightPadding(name.trim() + SEPARATOR + lastNames.trim(), 35, " ", true);
+		}
 
 		String line = accountNo + SEPARATOR + taxId + SEPARATOR + amount + SEPARATOR + name + Env.NL;
 		LOG.fine("Write Provincial payroll line");
