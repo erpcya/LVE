@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Migrations>
+  <Migration EntityType="LVE" Name="Add_validation_to_Org_PurchaseBook" ReleaseNo="" SeqNo="81001400">
+    <Step SeqNo="10" StepType="AD">
+      <PO AD_Table_ID="285" Action="U" Record_ID="58561" Table="AD_Process_Para">
+        <Data AD_Column_ID="2820" Column="Updated" oldValue="2022-02-01 11:41:17.0">2026-12-09 10:15:17.997</Data>
+        <Data AD_Column_ID="3736" Column="AD_Val_Rule_ID" isOldNull="true">104</Data>
+        <Data AD_Column_ID="2821" Column="UpdatedBy" oldValue="100" referenceTable="AD_User" referenceUUID="14fca63b-f055-4425-8bce-e319878b6c9f"/>
+      </PO>
+    </Step>
+  </Migration>
+</Migrations>
